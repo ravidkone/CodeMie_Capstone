@@ -15,6 +15,12 @@ Feature: Generic invalid credentials error message on login
     And I should not see login error messages "Invalid username" or "Incorrect password"
 
   @regression
+  Scenario: Invalid username with valid password shows generic invalid credentials message
+    When I attempt to login with invalid username and valid password
+    Then I should see the inline login error message exactly "Invalid credentials"
+    And I should not see login error messages "Invalid username" or "Incorrect password"
+
+  @regression
   Scenario: Invalid username and invalid password shows generic invalid credentials message
     When I attempt to login with invalid username and invalid password
     Then I should see the inline login error message exactly "Invalid credentials"
