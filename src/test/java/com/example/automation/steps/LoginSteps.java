@@ -58,33 +58,29 @@ public class LoginSteps {
 
     @Then("I should not see login error messages {string} or {string}")
     public void iShouldNotSeeLoginErrorMessagesOr(String forbidden1, String forbidden2) {
-        Assertions.assertFalse(loginPage.isTextPresentOnForm(forbidden1),
+        Assertions.assertFalse(loginPage.isTextPresentInLoginArea(forbidden1),
                 "Forbidden error text is present: " + forbidden1);
-        Assertions.assertFalse(loginPage.isTextPresentOnForm(forbidden2),
+        Assertions.assertFalse(loginPage.isTextPresentInLoginArea(forbidden2),
                 "Forbidden error text is present: " + forbidden2);
     }
 
-    @Then("I should see {string} under the Username field")
-    public void iShouldSeeUnderTheUsernameField(String expected) {
-        Assertions.assertEquals("Required", expected, "This step currently supports only 'Required' validation.");
+    @Then("I should see \"Required\" under the Username field")
+    public void iShouldSeeRequiredUnderTheUsernameField() {
         Assertions.assertTrue(loginPage.isUsernameRequiredVisible(), "Expected 'Required' under Username, but not found.");
     }
 
-    @Then("I should see {string} under the Password field")
-    public void iShouldSeeUnderThePasswordField(String expected) {
-        Assertions.assertEquals("Required", expected, "This step currently supports only 'Required' validation.");
+    @Then("I should see \"Required\" under the Password field")
+    public void iShouldSeeRequiredUnderThePasswordField() {
         Assertions.assertTrue(loginPage.isPasswordRequiredVisible(), "Expected 'Required' under Password, but not found.");
     }
 
-    @Then("I should not see {string} under the Username field")
-    public void iShouldNotSeeUnderTheUsernameField(String expected) {
-        Assertions.assertEquals("Required", expected, "This step currently supports only 'Required' validation.");
-        Assertions.assertFalse(loginPage.isUsernameRequiredVisible(), "Did not expect 'Required' under Username, but it was found.");
+    @Then("I should not see \"Required\" under the Username field")
+    public void iShouldNotSeeRequiredUnderTheUsernameField() {
+        Assertions.assertTrue(loginPage.isUsernameRequiredAbsent(), "Did not expect 'Required' under Username, but it was found.");
     }
 
-    @Then("I should not see {string} under the Password field")
-    public void iShouldNotSeeUnderThePasswordField(String expected) {
-        Assertions.assertEquals("Required", expected, "This step currently supports only 'Required' validation.");
-        Assertions.assertFalse(loginPage.isPasswordRequiredVisible(), "Did not expect 'Required' under Password, but it was found.");
+    @Then("I should not see \"Required\" under the Password field")
+    public void iShouldNotSeeRequiredUnderThePasswordField() {
+        Assertions.assertTrue(loginPage.isPasswordRequiredAbsent(), "Did not expect 'Required' under Password, but it was found.");
     }
 }

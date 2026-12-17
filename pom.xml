@@ -65,8 +65,6 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
                 <configuration>
-                    <!-- Keep going so reports are generated even with failures -->
-                    <testFailureIgnore>true</testFailureIgnore>
 
                     <systemPropertyVariables>
                         <!-- Default to Chrome headed unless overridden -->

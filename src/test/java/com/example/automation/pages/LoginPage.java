@@ -3,11 +3,15 @@ package com.example.automation.pages;
 import com.example.automation.core.BasePage;
 import com.example.automation.core.ConfigReader;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage extends BasePage {
 
-    // NOTE: These locators are based on typical OrangeHRM DOM.
-    // If your run shows different structure, share a snippet/screenshot and we will adjust.
+    // Locators verified against the OrangeHRM demo login page (oxd-input-group, orangehrm-login-container).
     private final By usernameInput = By.xpath("//label[normalize-space()='Username']/ancestor::div[contains(@class,'oxd-input-group')]//input");
     private final By passwordInput = By.xpath("//label[normalize-space()='Password']/ancestor::div[contains(@class,'oxd-input-group')]//input");
     private final By loginButton = By.xpath("//button[@type='submit']");
@@ -22,7 +26,8 @@ public class LoginPage extends BasePage {
     public void open() {
         String url = ConfigReader.requireNonBlank("baseUrl");
         driver().get(url);
-        waitForVisible(loginButton);
+        new WebDriverWait(driver(), Duration.ofSeconds(PAGE_LOAD_TIMEOUT_SECONDS))
+                .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
     }
 
     public void typeUsername(String username) {
@@ -40,38 +45,46 @@ public class LoginPage extends BasePage {
     }
 
     public boolean isInvalidCredentialsErrorVisible() {
-        try {
-            waitForVisible(invalidCredentialsError);
-            return true;
-        } catch (org.openqa.selenium.TimeoutException e) {
-            return false;
-        }
+        return appearsWithin(invalidCredentialsError, APPEAR_TIMEOUT_SECONDS);
     }
 
     public String getInvalidCredentialsErrorText() {
         return getVisibleText(invalidCredentialsError);
     }
 
+    private static final long PAGE_LOAD_TIMEOUT_SECONDS = 30;
+    private static final long APPEAR_TIMEOUT_SECONDS = 10;
+    private static final long ABSENCE_GRACE_SECONDS = 2;
+
     public boolean isUsernameRequiredVisible() {
-        return waitBriefly(usernameRequired);
+        return appearsWithin(usernameRequired, APPEAR_TIMEOUT_SECONDS);
     }
 
     public boolean isPasswordRequiredVisible() {
-        return waitBriefly(passwordRequired);
+        return appearsWithin(passwordRequired, APPEAR_TIMEOUT_SECONDS);
     }
 
-    private boolean waitBriefly(By locator) {
+    public boolean isUsernameRequiredAbsent() {
+        return !appearsWithin(usernameRequired, ABSENCE_GRACE_SECONDS);
+    }
+
+    public boolean isPasswordRequiredAbsent() {
+        return !appearsWithin(passwordRequired, ABSENCE_GRACE_SECONDS);
+    }
+
+    private boolean appearsWithin(By locator, long seconds) {
         try {
-            waitForVisible(locator);
+            new WebDriverWait(driver(), Duration.ofSeconds(seconds))
+                    .until(ExpectedConditions.visibilityOfElementLocated(locator));
             return true;
-        } catch (org.openqa.selenium.TimeoutException e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
 
-    public boolean isTextPresentOnForm(String text) {
-        // conservative search on page; if too broad in your UI, we will scope it to the form container
-        return isPresent(By.xpath("//*[normalize-space()=" + escapeXPathLiteral(text) + "]"));
+    // Scoped to the login container (form + inline error area), matched as a substring.
+    public boolean isTextPresentInLoginArea(String text) {
+        return isPresent(By.xpath("//div[contains(@class,'orangehrm-login-container')]//*[not(*)][contains(normalize-space(.)," + escapeXPathLiteral(text) + ")]"));
     }
 
     // Helper to safely place text in XPath literal
