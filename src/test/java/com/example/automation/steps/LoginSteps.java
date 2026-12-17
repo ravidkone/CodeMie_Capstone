@@ -23,6 +23,13 @@ public class LoginSteps {
         loginPage.clickLogin();
     }
 
+    @When("I attempt to login with invalid username and valid password")
+    public void iAttemptToLoginWithInvalidUsernameAndValidPassword() {
+        loginPage.typeUsername(ConfigReader.requireNonBlank("invalid.username"));
+        loginPage.typePassword(ConfigReader.requireNonBlank("valid.password"));
+        loginPage.clickLogin();
+    }
+
     @When("I attempt to login with invalid username and invalid password")
     public void iAttemptToLoginWithInvalidUsernameAndInvalidPassword() {
         loginPage.typeUsername(ConfigReader.requireNonBlank("invalid.username"));
