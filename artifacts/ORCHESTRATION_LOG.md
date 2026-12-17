@@ -34,3 +34,13 @@ Append-only record of deployment-assistant activity.
 - **Development:** COMPLETE | **Code Review:** APPROVED (assistant advisory: APPROVED WITH COMMENTS) | **QA:** APPROVED (POC sign-off by Ravi Kone, 2026-12-17; local runs pass, negative controls fail the build, testFailureIgnore removed) | **Deployment:** APPROVED (merged; target environment N/A) | **Release:** COMPLETE (merge-to-main; no tag)
 - **Open items:** no CI; Chrome only; no parallel runs; no @smoke tag; Jira SCRUM-9 not transitioned
 - **Outcome:** Complete (documentation approved by the user)
+
+## 2026-12-17 - Follow-up change merged and closed (SCRUM-9 / ENH-04, PR #4)
+- **Change:** added scenario "Invalid username with valid password shows generic invalid credentials message" and matching step in LoginSteps; suite is now 6 scenarios (3 invalid-credential permutations for R1/R2, 3 required-field scenarios for R3)
+- **Repository:** ravidkone/CodeMie_Capstone | **PR:** #4 merged 2026-12-17T12:45:44Z, merge commit 26e27fb1b8600500c1bbd60c13f97a722f02b466, commits 0d3cd69 and 5db7f0d
+- **Code Review:** APPROVED WITH COMMENTS (2 minor advisory: step parameterization suggestion; tag comment moot, feature already tagged @ENH-04 @SCRUM-9)
+- **QA / stability:** 3 consecutive local runs of `mvn verify -Dheadless=true`, 6 scenarios each, 0 failures (18/18 passed); STABLE
+- **Jira:** SCRUM-9 transitioned To Do -> Done (transition id 41) on 2026-12-17
+- **Confluence:** new page 720905 "SCRUM-9 / ENH-04 - Follow-up Final Documentation & Closure (PR #4)" under page 786433 (RKcapstone); earlier closure page 753667 is in the trash and was not modified; page 786433 not modified
+- **Open items:** no CI; Chrome only; no parallel runs; public OrangeHRM demo site dependency; Selenium CDP warning for Chrome 158
+- **Outcome:** Complete
