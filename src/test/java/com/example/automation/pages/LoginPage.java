@@ -17,7 +17,7 @@ public class LoginPage extends BasePage {
     private final By loginButton = By.xpath("//button[@type='submit']");
 
     // Inline invalid login error
-    private final By invalidCredentialsError = By.xpath("//*[normalize-space()='Invalid credentials']");
+    private final By invalidCredentialsError = By.xpath("//div[contains(@class,'orangehrm-login-error')]//*[normalize-space()='Invalid credentials']");
 
     // Required messages (scoped per input group)
     private final By usernameRequired = By.xpath("//label[normalize-space()='Username']/ancestor::div[contains(@class,'oxd-input-group')]//span[normalize-space()='Required']");
@@ -82,9 +82,9 @@ public class LoginPage extends BasePage {
         }
     }
 
-    // Scoped to the login container (form + inline error area), matched as a substring.
+    // Matches the text anywhere inside the login container (form + inline error area), even if split across child elements.
     public boolean isTextPresentInLoginArea(String text) {
-        return isPresent(By.xpath("//div[contains(@class,'orangehrm-login-container')]//*[not(*)][contains(normalize-space(.)," + escapeXPathLiteral(text) + ")]"));
+        return isPresent(By.xpath("//div[contains(@class,'orangehrm-login-container')][contains(normalize-space(.)," + escapeXPathLiteral(text) + ")]"));
     }
 
     // Helper to safely place text in XPath literal
